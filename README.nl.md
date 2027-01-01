@@ -18,6 +18,9 @@
   <a href="README.es.md"><img src="https://img.shields.io/badge/README-Espa%C3%B1ol-cfffcf?style=flat&labelColor=15181e" alt="Español"></a>
   <a href="README.el.md"><img src="https://img.shields.io/badge/README-%CE%95%CE%BB%CE%BB%CE%B7%CE%BD%CE%B9%CE%BA%CE%AC-cfffcf?style=flat&labelColor=15181e" alt="Ελληνικά"></a>
   <a href="README.th.md"><img src="https://img.shields.io/badge/README-%E0%B8%A0%E0%B8%B2%E0%B8%A9%E0%B8%B2%E0%B9%84%E0%B8%97%E0%B8%A2-cfffcf?style=flat&labelColor=15181e" alt="ภาษาไทย"></a>
+  <a href="README.bn.md"><img src="https://img.shields.io/badge/README-%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-cfffcf?style=flat&labelColor=15181e" alt="বাংলা"></a>
+  <a href="README.hu.md"><img src="https://img.shields.io/badge/README-Magyar-cfffcf?style=flat&labelColor=15181e" alt="Magyar"></a>
+  <a href="README.fa.md"><img src="https://img.shields.io/badge/README-%D9%81%D8%A7%D8%B1%D8%B3%DB%8C-cfffcf?style=flat&labelColor=15181e" alt="فارسی"></a>
 </p>
 
 <p align="center">
@@ -30,7 +33,7 @@
 </p>
 
 <p align="center">
-  <a href="docs/PRESS.md"><img src="docs/card.jpg" alt="537 tv-modellen · 147 merken · 32 talen · launcher van 575 KB. Genoemd in TechCrunch, TechRadar, Tom's Guide, Mashable, Android Authority, XDA, FlatpanelsHD, It's FOSS, Phandroid, GIGAZINE, Xataka, WinFuture, Frandroid, Macitynet, Techaeris, TechPP en nog 605 media: 621 artikelen uit 59 landen. Voorheen: het standaard Google TV-startscherm met een gesponsorde advertentie. Daarna: de Clean Your TV-launcher. #1 trending repository van de week, 19–25 oktober 2026, via trendshift.io." width="800"></a>
+  <a href="docs/PRESS.md"><img src="docs/card.jpg" alt="568 tv-modellen · 156 merken · 36 talen · launcher van 609 KB. Genoemd in Bloomberg, TechCrunch, TechRadar, Tom's Guide, Mashable, Android Authority, XDA, FlatpanelsHD, It's FOSS, Phandroid, GIGAZINE, Xataka, WinFuture, Frandroid, Macitynet, Techaeris en nog 606 media: 622 artikelen uit 59 landen. Voorheen: het standaard Google TV-startscherm met een gesponsorde advertentie. Daarna: de Clean Your TV-launcher. #1 trending repository van de week, 19–25 oktober 2026, via trendshift.io." width="800"></a>
 </p>
 
 **De virale tweet:** [x.com/gathint/status/2111379569030939102](https://x.com/gathint/status/2111379569030939102)
@@ -38,7 +41,7 @@
 Op 17 oktober 2026 plaatste ik voor-en-na-beelden van de tv van mijn ouders, die ik via wifi met Claude Code had opgeschoond.
 Het bericht kreeg 8,6 miljoen weergaven. Mensen gingen hetzelfde doen met hun eigen tv's en hun reacties vormden de basis voor de lijsten hier: meer dan 170 tv-modellen, aangeleverd door ruim 200 bijdragers in de eerste vier dagen. Tot en met de 19e heette deze repository tv-vibehack; oude links werken nog.
 
-Twee weken later was het de #1 trending repository op GitHub in de week van 19 tot 25 oktober, met ruim 46.000 sterren en 5.700 forks, en 1,4 miljoen weergaven en 260.000 clones in 14 dagen. Op 20 november waren het 59.000 sterren en 7.800 forks. De lijsten tellen nu 537 tv-modellen van 147 merken. De berichtgeving: 621 artikelen uit 59 landen en 944 video's op YouTube en Bilibili, allemaal in [docs/PRESS.md](docs/PRESS.md) (stand 6 december 2026).
+Twee weken later was het de #1 trending repository op GitHub in de week van 19 tot 25 oktober, met ruim 46.000 sterren en 5.700 forks, en 1,4 miljoen weergaven en 260.000 clones in 14 dagen. Op 18 december waren het 65.000 sterren en 8.700 forks. De lijsten tellen nu 568 tv-modellen van 156 merken. De berichtgeving: 622 artikelen uit 59 landen en 944 video's op YouTube en Bilibili, allemaal in [docs/PRESS.md](docs/PRESS.md) (stand 26 december 2026).
 
 **Thema's, schakelaars en uitbreidingen:** [cleanyour.tv/addons](https://cleanyour.tv/addons)
 
@@ -127,26 +130,27 @@ Tested lists from contributors, one folder per model in [`examples/`](examples/)
 
 | | | | | | |
 |---|---|---|---|---|---|
-| [TCL](https://cleanyour.tv/tvs?q=TCL) · 94 | [Sony](https://cleanyour.tv/tvs?q=Sony) · 53 | [Xiaomi](https://cleanyour.tv/tvs?q=Xiaomi) · 47 | [Philips](https://cleanyour.tv/tvs?q=Philips) · 27 | [Hisense](https://cleanyour.tv/tvs?q=Hisense) · 21 | [Skyworth](https://cleanyour.tv/tvs?q=Skyworth) · 20 |
-| [SHARP](https://cleanyour.tv/tvs?q=SHARP) · 12 | [Amazon Fire TV](https://cleanyour.tv/tvs?q=Amazon%20Fire%20TV) · 9 | [BenQ](https://cleanyour.tv/tvs?q=BenQ) · 8 | [Haier](https://cleanyour.tv/tvs?q=Haier) · 8 | [JVC](https://cleanyour.tv/tvs?q=JVC) · 8 | [Panasonic](https://cleanyour.tv/tvs?q=Panasonic) · 8 |
-| [Thomson](https://cleanyour.tv/tvs?q=Thomson) · 6 | [Toshiba](https://cleanyour.tv/tvs?q=Toshiba) · 6 | [Acer](https://cleanyour.tv/tvs?q=Acer) · 4 | [CHiQ](https://cleanyour.tv/tvs?q=CHiQ) · 4 | [Formovie](https://cleanyour.tv/tvs?q=Formovie) · 4 | [Nokia](https://cleanyour.tv/tvs?q=Nokia) · 4 |
-| [NVIDIA Shield](https://cleanyour.tv/tvs?q=NVIDIA%20Shield) · 4 | [OnePlus](https://cleanyour.tv/tvs?q=OnePlus) · 4 | [Artel](https://cleanyour.tv/tvs?q=Artel) · 3 | [FFalcon](https://cleanyour.tv/tvs?q=FFalcon) · 3 | [Google](https://cleanyour.tv/tvs?q=Google) · 3 | [Grundig](https://cleanyour.tv/tvs?q=Grundig) · 3 |
-| [Master-G](https://cleanyour.tv/tvs?q=Master-G) · 3 | [Motorola](https://cleanyour.tv/tvs?q=Motorola) · 3 | [Noblex](https://cleanyour.tv/tvs?q=Noblex) · 3 | [onn](https://cleanyour.tv/tvs?q=onn) · 3 | [RCA](https://cleanyour.tv/tvs?q=RCA) · 3 | [Redmi](https://cleanyour.tv/tvs?q=Redmi) · 3 |
+| [TCL](https://cleanyour.tv/tvs?q=TCL) · 98 | [Sony](https://cleanyour.tv/tvs?q=Sony) · 54 | [Xiaomi](https://cleanyour.tv/tvs?q=Xiaomi) · 47 | [Philips](https://cleanyour.tv/tvs?q=Philips) · 29 | [Hisense](https://cleanyour.tv/tvs?q=Hisense) · 22 | [Skyworth](https://cleanyour.tv/tvs?q=Skyworth) · 20 |
+| [SHARP](https://cleanyour.tv/tvs?q=SHARP) · 13 | [Haier](https://cleanyour.tv/tvs?q=Haier) · 11 | [Amazon Fire TV](https://cleanyour.tv/tvs?q=Amazon%20Fire%20TV) · 9 | [BenQ](https://cleanyour.tv/tvs?q=BenQ) · 8 | [JVC](https://cleanyour.tv/tvs?q=JVC) · 8 | [Panasonic](https://cleanyour.tv/tvs?q=Panasonic) · 8 |
+| [Toshiba](https://cleanyour.tv/tvs?q=Toshiba) · 7 | [Thomson](https://cleanyour.tv/tvs?q=Thomson) · 6 | [Acer](https://cleanyour.tv/tvs?q=Acer) · 4 | [CHiQ](https://cleanyour.tv/tvs?q=CHiQ) · 4 | [Formovie](https://cleanyour.tv/tvs?q=Formovie) · 4 | [Nokia](https://cleanyour.tv/tvs?q=Nokia) · 4 |
+| [NVIDIA Shield](https://cleanyour.tv/tvs?q=NVIDIA%20Shield) · 4 | [OnePlus](https://cleanyour.tv/tvs?q=OnePlus) · 4 | [RockTek](https://cleanyour.tv/tvs?q=RockTek) · 4 | [Artel](https://cleanyour.tv/tvs?q=Artel) · 3 | [Challenger](https://cleanyour.tv/tvs?q=Challenger) · 3 | [FFalcon](https://cleanyour.tv/tvs?q=FFalcon) · 3 |
+| [Google](https://cleanyour.tv/tvs?q=Google) · 3 | [Grundig](https://cleanyour.tv/tvs?q=Grundig) · 3 | [Homatics](https://cleanyour.tv/tvs?q=Homatics) · 3 | [Master-G](https://cleanyour.tv/tvs?q=Master-G) · 3 | [Motorola](https://cleanyour.tv/tvs?q=Motorola) · 3 | [Noblex](https://cleanyour.tv/tvs?q=Noblex) · 3 |
 
 <details>
-<summary>+99 more brands and 18 projector brands</summary>
+<summary>+107 more brands and 19 projector brands</summary>
 
-**RockTek** 3 · **Vidda** 3 · **Vu** 3 · **BTV** 2 · **Challenger** 2 · **DEXP** 2 · **EKO** 2 · **Hitachi** 2 ·
-**Insignia Fire TV** 2 · **Kalley** 2 · **Kogan** 2 · **Lumio** 2 · **MECOOL** 2 · **Metz** 2 · **Next** 2 ·
-**PRISM+** 2 · **Sankey** 2 · **Sber** 2 · **Síragon** 2 · **TIM** 2 · **Verizon** 2 ·
-AiPro2K · AiPro4K · AIWA · AQUA · ASUS · Beko · Bell Canada · BGH · BPL · Caxium · Cecotec · Compac ·
-Continental Edison · Daewoo · Dcolor · Dialog · Durabrand · DYON · Element · ENGY · Essentiel b · Formuler · Freebox ·
-Glofiish · HAAM · Hikeen · Homatics · Home+ · Impex · INCLO · Indurama · Jio · Karbonn · KIVI · Kodak · Koryo · KTC ·
-KUNFT · Liberton · LYNCAST · Magyar Telekom · MarQ · MediaTek · MTC · OK. · OPPO · Panavox · PEAQ · Philco · Polytron ·
-PPTV · Prosonic · realme · Rockchip · Salora · SAMPO · SANYO · Seleco · Smarttech · STRONG · SunWind · Super General ·
-Supersonic · TD Systems · Tele System · Tesla · TiVo · Tornado · Turbo-X · Turkcell · Tuvio · VISIO · Vision · Vityas ·
-Vivensis · VSTV · Walton · X.Vision ·
-Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, HY320, JMGO, Magcubic, Nonete, Portronics, Stellamore, Wanbo, WiMiUS and XGIMI projectors
+**onn** 3 · **RCA** 3 · **Redmi** 3 · **Sber** 3 · **Vidda** 3 · **Vu** 3 · **BTV** 2 · **Continental Edison** 2 ·
+**DEXP** 2 · **EKO** 2 · **Hitachi** 2 · **Insignia Fire TV** 2 · **Kalley** 2 · **KIVI** 2 · **Kogan** 2 ·
+**Lumio** 2 · **MECOOL** 2 · **Metz** 2 · **Next** 2 · **PRISM+** 2 · **realme** 2 · **Sankey** 2 · **Síragon** 2 ·
+**TIM** 2 · **Verizon** 2 ·
+AiPro2K · AiPro4K · AIWA · AQUA · ASUS · Beko · Bell Canada · BGH · BPL · Caixun · Caxium · Cecotec · Compac · Daewoo ·
+Dcolor · Dialog · Durabrand · DYON · Element · ENGY · Essentiel b · Formuler · Freebox · Glofiish · HAAM · Hikeen ·
+Home+ · Impex · INCLO · Indurama · Jio · KAGIS · Karbonn · Kodak · Koryo · KTC · KUNFT · Liberton · LYNCAST ·
+Magyar Telekom · MarQ · MediaTek · MTC · NOBEL+ · OK. · OPPO · Panavox · PEAQ · Philco · Polytron · PPTV · Prosonic ·
+Qilive · Rockchip · Salora · SAMPO · SANYO · Seleco · Smarttech · Snowa · STRONG · SunWind · Super General ·
+Supersonic · T-Mobile · Tanix · TD Systems · Tele System · Telia · Tesla · TiVo · Tornado · Turbo-X · Turkcell · Tuvio ·
+VISIO · Vision · Vityas · Vivensis · VSTV · Walton · X.Vision ·
+Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, HY320, IMC, JMGO, Magcubic, Nonete, Portronics, Stellamore, Wanbo, WiMiUS and XGIMI projectors
 
 </details>
 
@@ -182,7 +186,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | AQUA MatrixTV EE 50" 4K (Haier, AQ9676EU, omonia, MediaTek), Indonesia | Google TV 14 |
 | Artel 43D1200B (Yandex TV / YaOS, CVTE, MediaTek m5621), Uzbekistan | Android 9 |
 | Artel A55LU8500 (device R3GS, MOKA, Realtek RTD2841A), Uzbekistan | Google TV 14 |
-| Artel smart TV (CVTE TP.MT5510S.PB782, cvt_mt5863_eu, SMART_TV), Uzbekistan | Android 7.0 |
+| Artel smart TV (CVTE TP.MT5510S.PB782, cvt_mt5863_eu, SMART_TV; also AH90G / AF90G / AU90G), Uzbekistan | Android 7.0 |
 | ASUS M1G Google TV (MOKA, dahu, Realtek RTD2851F), US | Android TV 11 |
 | Aurzen BOOM Air portable projector (SDMC, AURZEN_BOOMAIR, himalaya, MediaTek m7332) | Google TV 11 |
 | Beko B43B880B (Arçelik, sinchon, MediaTek), Turkey | Android TV 11 |
@@ -201,10 +205,12 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | BTV B13 (ohm, Amlogic/Droidlogic), streaming box | Android 11 |
 | BYINTEK Love U4 projector, 1080P (Skyworth RG_HS352, HiSilicon Hi3751V350, 1 GB), Brazil | Android 9 |
 | BYINTEK T5 Max projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Brazil | Google TV 14 |
+| Caixun Apollo Premium 4K (Expressluck marina, MediaTek m7332) | Google TV (Android 11) |
 | CANDY Android TV DVB (Haier, MediaTek m7332) | Android TV 14 |
 | Caxium 58" 147 cm UHD Smart TV (Realtek RTD285O, RTK2851P, TopTech + Zeasn), Colombia | Android TV 9 |
 | Cecotec VQU10065S 65" QLED (Vestel-built, shandao, MediaTek), Spain | Android TV 14 |
 | Challenger 32T22 BT (cvt_mt5863_col, board TP.MT5510.PB781, MediaTek MT5659, 1 GB RAM), Colombia | Android 7.0 |
+| Challenger QLED 50KG190 BT T2 (KTC ODM, MediaTek MT5896, elliniko, KTC_CHALLENGER_4K_COL_24GV1), Colombia | Google TV 14 |
 | Challenger R3 (SCBC R3, Realtek rtd2841a, 1.5 GB RAM), Colombia | Android TV 11 |
 | Chihi HX P30 projector (Allwinner H713, h713m_tuna_p3, 1 GB) | Android 11 |
 | CHiQ AI PONT (Changhong GTVU65, dangni, MediaTek mt5867); also CHiQ L32FM10V | Google TV 14 |
@@ -212,6 +218,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | CHiQ M75Q10S 75" 4K (Changhong "AI PONT MAX FF", G4FFDVB87, ventura, MediaTek mt5889) | Google TV 14 |
 | CHiQ U43QM8V 43" (Changhong AI PONT, DVB99CQ, changi) | Google TV 11 |
 | Compac ATV R2 (SCBC R2, Realtek RTD285O) | Android TV 9 |
+| Continental Edison CELED43SAUHD24B3 (Vestel BODRUM, finch, MediaTek m7332) | Android TV 11 |
 | Continental Edison CELED50SAV222B6 (Expressluck guandu, MediaTek m7632), France | Android TV 14 |
 | Coocaa P9 projector (MediaTek mt5862), China | Android 9 (Coocaa OS) |
 | Daewoo 50DM62UA (Vestel finch) | Android TV 14 |
@@ -249,11 +256,14 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | HAAM HM4K75S11TND (SCBC R4) | Android TV 11 |
 | Haier Android TV DVB2K (broadway, HaierATVT56DVB; also sold as the CANDY Android TV DVB2K, CANDYATVT56) | Android TV 11 |
 | Haier H32S80EFX (MatrixTV CE, HRT56EU, deto, MediaTek), Thailand | Google TV 14 |
+| Haier H75S5UG (HaierATVT32DVB, dupont, MediaTek m7332) | Android TV 14 |
 | Haier HRA962X2 (HRA962X2_2G_ALI6G_A) | Android TV 9 |
 | Haier L55F5 (LRM9633_ALI7H_A) | Android 13 (AliOS-family firmware) |
 | Haier MatrixTV BE | Google TV 14 |
 | Haier MatrixTV DE (HR9676EUF, omonia, MediaTek) | Google TV 14 |
 | Haier MatrixTV GE (HR9216EU, haeundae, MediaTek), EU | Google TV 14 |
+| Haier OLED TV AE (HRT51EUOL, irvine, MediaTek) | Google TV 14 |
+| Haier Smart TV S4 50" (HaierATVT31FFM, daan, MediaTek m7632), Russia | Android TV 14 |
 | Hikeen smart TV ("Smart"/SmartTV, Realtek RTD285O, Zeasn) | Android TV 9 |
 | Hisense 40A4H (SmartTV, hayward, huashan_na; Hisense/CVTE board, MediaTek mt5867), US | Android TV 14 |
 | Hisense 55D3KH (VIDAA_TV, MediaTek MT9603, board D3K), China | Android TV 11 |
@@ -267,11 +277,12 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Hisense Fire TV (AFTCIBFBD1, coyote, MediaTek), US | Fire OS 8.0 / Android 11 |
 | Hisense HG9 (HiSmart 4K A4FFM) | Android TV 9 |
 | Hisense HiSmart 2K ATV4 (hamamatsucho), India | Android TV 11 |
+| Hisense HiSmart 4K ATV4 (xinhaoshan, MStar m7322) | Android TV 9 |
 | Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), Android 11 firmware RTT2.221108.001 | Android TV 11 |
 | Hisense HiSmartTV A4 (xiaoyushan, MStar m7322), India | Android TV 9 |
-| Hisense SmartTV 4K FFM (huangshan, MediaTek), Latin America; also the US Hisense U9DG | Android TV 10 |
-| Hisense SmartTV 4K FFM (lushan, MediaTek MT9676), Mongolia; Hisense 65QD5N and 43A7N (lushan), US | Google TV 12 |
-| Hisense SmartTV 4K FFM (songshan, MediaTek m7632); also the US Hisense 50A6H4 and 65U6G | Android 11 (SDK 30) |
+| Hisense SmartTV 4K FFM (huangshan, MediaTek), Latin America; also the US Hisense U9DG and 75U7G | Android TV 10 |
+| Hisense SmartTV 4K FFM (lushan, MediaTek MT9676), Mongolia; Hisense 65QD5N and 43A7N (lushan), US; owner-reported Hisense 50A7N (lushan) | Google TV 12 |
+| Hisense SmartTV 4K FFM (songshan, MediaTek m7632); also the US Hisense 50A6H4 and 65U6G, the Hisense 43A7K (Mexico) and the US Hisense 43A6H | Android 11 (SDK 30) |
 | Hisense U7 / 55U7SG (wutaishan, MediaTek MT9690), US | Google TV 14 |
 | Hisense U75 / 75U75N / 65U7ESG / 65U86LUA / 75U75LUA (hengshan, MediaTek), Latin America and US | Google TV 12 |
 | Hisense VIDAA_TV (AMLOGICT963), China; retail model unconfirmed | Android 9 |
@@ -279,10 +290,13 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Hitachi 65QLEDSM20 (MTC, bangbae, MediaTek m7322), Australia | Android TV 11 |
 | Hitachi CDH-LE32SMART21 (TCL-built C06, C06_2K_GB, MediaTek MT9221, 1 GB), Argentina | Android TV 11 |
 | Homatics Box 4K V2 (SEI, SEID00BHMG, device HPH, Amlogic S905X5M) | Google TV 14 |
+| Homatics Box R 4K Plus (SEI Robotics, SEI804HM, device YYJ, Amlogic S905X4) | Android TV 14 |
+| Homatics Dongle R 4K (Telly, SEI Robotics SEI700DHM, device YQB, Amlogic S905Y4) | Android TV 14 |
 | Home+ STB-6252C (中嘉寬頻, Inspur, MT5221), DVB-C/OTT box | Android TV 11 |
 | HOTACK L018 Smart Projector (Allwinner H713, reports ADT-3, LuminaOS) | Android 11 |
 | HOTACK SMART2KPJT projector, "Whale TV 95C8" (Amlogic am30b8, WhaleOS S8E, Zeasn firmware) | Android 13 |
 | HY320 projector (t950s_be311, Google-certified Android TV) | Android 13 |
+| IMC660 white-label projector (no-name Ozon listing; firmware reports Askey ADT-3, Allwinner H723 EVB, 1 GB, 1080p) | Android 14 |
 | Impex evoQ 4K (Changhong, GTVU64IP, board alimos, MediaTek mt5896), India | Google TV 14 |
 | INCLO Google TV 4K (KTC, Realtek, khardi, KTC_INCLO_4K_EU_23GV1), Taiwan | Google TV 11 |
 | Indurama Google TV 4K (KTC hongkong, ISDB) | Google TV 14 |
@@ -299,11 +313,13 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | JVC LT-43KM4584 | Android TV 14 (UKN7.260716.013) |
 | JVC LT-58CA810 (UK 4K Android TV, MTC, MTCMSD6886UK, sadang, MediaTek m7322), UK | Android TV 11 |
 | JVC LT55MB508 (MTC, seocho, MediaTek MSD6886), Brazil | Android TV 11 |
+| KAGIS 4K Android TV (Expressluck yeongdeungpo, MediaTek m7322, CVTE) | Android TV 11 |
 | Kalley 43G200 (device R3_GTV, MOKA, Realtek RTD2841A), Latin America | Google TV 14 |
 | Kalley R10G (device R10G, product ACER_FFM, MOKA, Realtek RTD2875P), Latin America | Google TV 14 |
-| Karbonn / Motorola / Thomson SWTV-20AE (Skyworth OEM, SW4H, MediaTek), India | Android TV 10 |
+| Karbonn / Motorola / Thomson SWTV-20AE and Hyundai TV (Skyworth OEM, SW4H, MediaTek), India and Latin America | Android TV 10 and 11 |
 | KIVI 43U740NB (MTC, bangbae, MediaTek m7322), Ukraine | Android TV 11 |
-| Kodak 55CA0909 (SPPL-built, Skyworth SW3_ATV, MediaTek MT5886), India | Android TV 9 |
+| KIVI 65U710KB (MTC/bangbae, MediaTek m7322, 1.3 GB), sold as "KIVI 4K Android TV" | Android TV 11 |
+| Kodak 55CA0909 (SPPL-built, Skyworth SW3_ATV, MediaTek MT5886), India; also a Coocaa 50S6G on the same build, Indonesia | Android TV 9 |
 | Kogan G7 (Expressluck, cottongreen, Realtek), Australia | Google TV (Android 11) |
 | Kogan Google TV (Changhong CHiQ AI PONT, GTVU65KG, dangni, MediaTek mt5867), Australia | Google TV 14 |
 | Koryo 55" 4K Smart TV (CVTE TP.HV553.PC821B, HiSilicon Hi3751V553, 1 GB) | Android 7.0 |
@@ -324,13 +340,14 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | MECOOL KM2 Plus | Android TV 14 |
 | MediaTek m7332 board (Chinese "RP" firmware, sold unbranded) | Android 11 |
 | METZ 40MTC6120Z (METZ 2K TV, Skyworth shinagawa, MediaTek) | Android TV 11 |
-| Metz 43MUB8000 (Skyworth SW3H_ATV, MediaTek MT5886), Europe | Android TV 9 |
+| Metz 43MUB8000 / Tesla 55S905BUS (Skyworth SW3H_ATV, MediaTek MT5886), Europe | Android TV 9 |
 | Motorola / Coocaa / Telefunken SWTV-24AE-FHD (24LP6000G, Skyworth OEM, beomil), India/SEA/Tunisia | Google TV 14 |
 | Motorola MT4310 (Newsan; Hisense board, hayward, MediaTek), Argentina | Android TV 11 |
 | Motorola SWTV-24AE-4K (Skyworth OEM, eleonas, MediaTek), India | Google TV 14 |
 | MTC UK 2K Android TV (tabata, MediaTek m5621; JVC-family firmware, `android.autoinstalls.config.JVC` present), UK | Android TV 11 |
 | Next NEK7 (SDT newton, MECOOL-built Amlogic), Turkey, streaming box | Android TV 9 |
 | Next Start Pro 4K TV Box (SDT HPR314-Next, Realtek RTD1325), Turkey, streaming box | Google TV 14 |
+| NOBEL+ (CVTE board, MediaTek m7332, m7332_eu) | Android 9 |
 | Noblex DB58X7550 (Changhong AI PONT, ISDB93CH, sindorim, MediaTek m7322), Argentina | Android TV 11 |
 | Noblex DR55X9500 (Skyworth SW6H, MediaTek m7332, same board and firmware as `prismplus-p4ka-sw6h/`), Argentina | Android TV 11 (Google TV home) |
 | Noblex NoblexTV (Skyworth-built, shinjuku, MediaTek m5621), Argentina | Android TV 11 |
@@ -364,9 +381,11 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | PEAQ PTV 43AQU-5023C (Changhong, reports OK. AI PONT, dundas, MediaTek m7332) | Android TV 11 |
 | Philco Smart TV (Skyworth-built, sunnyvale, MediaTek; also sold as the Britania Smart TV), Brazil | Android TV 14 |
 | Philips 24NA-4K (Skyworth SW10_Philips, eleonas, MediaTek MT9676), US | Google TV 14 |
+| Philips 32E1S5900 (TPV EBONY_V560, Hisilicon), China | Android TV 9 |
 | Philips 32PFS6402/12 (TP Vision QM164E, QM16XE_F, MediaTek MT5861), France | Android TV 7.1.2 |
 | Philips 49PUS6561/12 / 55PUS6581/12 (TP Vision QM163E, QM16XE_U, MediaTek MT5890), Europe and Turkey | Android TV 8.0 |
-| Philips 50PUD7406/43 (TPV, PH0M_EA_T32, MStar/MediaTek), Chile; 55PUS7906/12, Lithuania; 50PUS7906/12, Germany; 43PUS7406/12, Italy; 50PUD7406/77, Latin America; 50PUS8107/12, EU; 65PUS7956, EU; 43PUS8007/12, Germany; 43PUS7906/12, EU/UK | Android TV 11 and 14 |
+| Philips 4K A1 (Funai, queenstown, MediaTek), US | Android TV 11 |
+| Philips 50PUD7406/43 (TPV, PH0M_EA_T32, MStar/MediaTek), Chile; 55PUS7906/12, Lithuania; 50PUS7906/12, Germany; 43PUS7406/12, Italy; 50PUD7406/77, Latin America; 50PUS8107/12, EU; 65PUS7956, EU; 43PUS8007/12, Germany; 43PUS7906/12, EU/UK; 55PUD7906/77, Latin America | Android TV 11 and 14 |
 | Philips 50PUF7099/T3 (TPV EBONY_V560, Hisilicon), China | Android TV 9 |
 | Philips 50PUS8517/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), Europe | Android TV 11 |
 | Philips 55OLED707/12 / 55OLED887/12 / 77OLED806/12 / 65OLED707/12 / 55OLED806/12 (TP Vision, PH1M_EA_9970A, MediaTek MT5895), UK, Poland, Germany, Croatia and Italy | Android TV 11 |
@@ -381,7 +400,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Philips 65PML9506/12 (TP Vision, PH1M_EA_9970A, MediaTek), Spain | Android TV 11 |
 | Philips 65PQT8169/56 (KTC, KTC_PHILIPS_4K_DVB_22GV1, hongkong, MediaTek m7632), UAE | Google TV 11 |
 | Philips 65PUS8102/12 / 65PUS8602/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Europe | Android TV 8.0 |
-| Philips 65PUS8729/60 (TPV, PH1M_WW_9972, MediaTek), Russia; 55OLED718/12, Bulgaria; 65OLED818/12, Italy; 55OLED849/12, France | Google TV 14 |
+| Philips 65PUS8729/60 (TPV, PH1M_WW_9972, MediaTek), Russia; 55OLED718/12, Bulgaria; 65OLED718/12, Spain; 65OLED818/12, Italy and Slovakia; 55OLED849/12, France | Google TV 14 |
 | Philips 65PUS9435/12 / 55PUS9435/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Germany | Android TV 12 |
 | Philips 75PUS8303/12 (TP Vision TPM171E, PH7M_EU_5596, MediaTek MT5891), Austria | Android TV 8.0 |
 | Philips 75PUS8505/12 / 58PUS8555/12 (TP Vision TPM191E, PH9M_EA_5599, MediaTek MT5887), Europe | Android TV 12 |
@@ -389,21 +408,24 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Philips Google TV TA7 (TPV, PH3M_AL_T32, MediaTek), Brazil; 55PUD7908/77, Latin America; 50PUD7408/77, Argentina; 55PUG7908/78, Brazil | Google TV 14 |
 | Philips R8G Google TV (MOKA, whitefield, Realtek RTD2851F), US | Google TV 14 |
 | Philips Smart 4K TV (Skyworth, eleonas, MediaTek), India | Google TV 14 |
-| Philips TPM191E / 50PUS8505 / 55OLED854 / 65OLED804 / 50PUS7354 / 43PUS7304 / 50PUS7304/12 / 65PUS8204 / 65PUS7354 / 70PUS8545 / 58PUS8505 / 65OLED894 (TP Vision, PH9M_EA_5599, MediaTek MT5887), Europe | Android TV 12 |
+| Philips TPM191E / 50PUS8505 / 55OLED854 / 65OLED804 / 50PUS7354 / 43PUS7304 / 50PUS7304/12 / 65PUS8204 / 65PUS7354 / 70PUS8545 / 58PUS8505 / 65OLED894 / 65OLED855 / 50PUS8804/12 (TP Vision, PH9M_EA_5599, MediaTek MT5887), Europe | Android TV 12 |
 | Polytron 2K (WLTV POLYTRON2K, hayward; Hisense/CVTE board, MediaTek mt5867), Indonesia | Android TV 11 |
 | Portronics Beem 470 Smart LED Projector (Allwinner H713, 1 GB), India | Android 11 |
 | PPTV p34a4p (Suning PPTV, Amlogic board), China | Android 5.1.1 |
 | PRISM+ P4KA 4K AI TV (device SW6H, made by Skyworth/Coocaa) | Android TV 11 |
 | PRISM+ Q65 Ultra 2026 QLED 4K AI Google TV (R10G, PRISMPLUS_FFM, MOKA, Realtek RTD2875 SoC, RTD6748 platform) | Google TV 14 |
 | Prosonic Android TV (Vestel-built, BODRUM, finch, MediaTek m7332), Denmark | Android TV 14 |
+| Qilive FHD Android TV | Android TV 11 |
 | RCA 2K Android TV (KONKA, device lasalle, Realtek RTD2841A, ISDB) | Android TV 11 |
 | RCA AI PONT SA (Changhong, redwood, ISDB92RC; also sold as realme 40-inch, AIWA AW32B4SMG, CHiQ AI PONT DVB92CQ and ERGO DVB92YC) | Android 14 |
 | RCA RC50A21S-4KSM, Zeasn home (Toptech firmware RTK2851P, Realtek RTD2851P, board mac6p) | Android TV 9 |
 | realme Smart TV (SW4H_FF, Skyworth board, MediaTek m7332) | Android TV 11 |
+| realme Smart TV SLED 4K 55" (RMV2001, gangbyeon) | Android TV 11 |
 | Redmi TV (MiTV-ANTL0, starwars) | Android 5.1.1 (not Android TV) |
 | Redmi TV (MiTV-MFTP0, alita), China firmware 23.2.10.6129 | Android TV 9 (CN build) |
 | Redmi TV 43" (MiTV-MOOQ3, tarzan) | Android TV 11 |
 | RockTek G2 (RT-G2, SEI Robotics/NES, SEI804RT, YYJ, Amlogic S905X4) | Android TV 14 |
+| RockTek G2 Next (RT-G2 Next) | Google TV 14 |
 | RockTek GB1 | Google TV 14 |
 | RockTek GX1 (HPR3A1325_4K) | Google TV 14 |
 | Salora SMART24TV / Hitachi 32HAK4258 (Vestel-built, Ata/Aslan, tokyo, MediaTek m5621), Italy | Android TV 11 |
@@ -411,6 +433,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Sankey SMART2KTVSE (Whale OS, SiliconPlayer am30bm) | Android TV 13 |
 | Sankey SMART_TV (CVTE, HiSilicon Hi3751V350, 1 GB) | Android 12 |
 | SANYO ATV R2 (SCBC, Realtek RTD285O) | Android TV 9 |
+| Sber Salute TV (SaluteTV, CVTE board, Amlogic t5d, 1.5 GB), Russia | Android 13 |
 | Sber Salute TV 32" (CVTE TPD.MT9216.PB766, MediaTek MT9256, 1 GB), Russia | StarOS 1.103 / Android 11 |
 | Sber Salute TV 43" (CVTE TP.T962D4.PC756, Amlogic T962D4, at30a6, 2 GB), Russia | StarOS 1.101 / Android 13 |
 | Seleco TV39020HDA9SMART 39" (AT_SmartScreen, Toptech + Zeasn, Realtek RTK2842P), Italy | Android TV 9 |
@@ -419,6 +442,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | SHARP 2T-C32GH3000I (SHARP 2K Smart TV-A; Skyworth-built, beomil, MediaTek mt5867), Indonesia | Google TV 14 |
 | SHARP 2T-C43GH3000X (SHARP 2K Smart TV; Skyworth-built, umeda, MediaTek mt5867), Philippines | Google TV 11 |
 | Sharp 32GF3265E (umeda, Skyworth board) | Google TV 11 |
+| SHARP 4T-M60Q6CA (LCD_xxSUFOCB7CA, CVTM648, CVTE/MStar mooney), China | Android 6.0 |
 | SHARP 55GP6260E (Sharp Google TV, kaitak, MediaTek MTK9612), EU | Google TV 11 |
 | SHARP 85HP5465E (Sharp Google TV, maniatika, MediaTek MT9676), EU | Google TV 14 |
 | SHARP AQUOS 4T-C43DL1 (AQUOS-TVJ21-2, tcve2uj, MediaTek), Japan | Android TV 11 |
@@ -439,20 +463,21 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Skyworth SW-22HK NF (SW6H, MediaTek m7332) | Android TV 11 (Google TV home) |
 | Skyworth SW-22SA (SW6H, MediaTek), ~1.9 GB | Android TV 14 (Google TV home) |
 | Skyworth SWTV-20SA-PRO (SW4H_FF, MediaTek m7332) | Android TV 10 |
-| Skyworth SWTV-21AE (sunnyvale, MediaTek) | Android TV 14 |
+| Skyworth SWTV-21AE (sunnyvale, MediaTek; also sold as Croma in India) | Android TV 14 |
 | Skyworth SWTV-22AE-FHD (umeda, MediaTek), Motorola-branded, Android 11 firmware RTM7.230903.221 | Google TV 11 |
 | Skyworth SWTV-22AE-FHD (umeda, MediaTek), Vietnam/Global | Google TV 14 |
 | Skyworth SWTV-24AE-4K NF (eleonas, MediaTek mt5896), South Africa/Global | Google TV 14 |
 | Skyworth SWTV-24NA-4K NF (eleonas, MediaTek mt5896), US | Google TV 14 |
 | Skyworth Xiaopai P3 (Q5001, cupid-p2), streaming box | Android 10 |
 | Smarttech Apollo Premium 4K (Expressluck marina, MediaTek m7332, 2 GB) | Google TV 14 |
+| Snowa 55SSD-SMART TV-R2VM3 (m7332) | Android TV 11 |
 | Sony BRAVIA 4K AE2 (BRAVIA_AE2, MediaTek MT5897), North America and Europe | Google TV 14 |
-| Sony BRAVIA 4K GB (BRAVIA_ATV2_UC, MediaTek mt5891) | Android TV 9 |
-| Sony BRAVIA 4K GB (KD-75XE8596, KD-55XE9005, KD-65XD7505, XBR-49X705D; BRAVIA_ATV2_EU, BRAVIA_ATV2_BR, BRAVIA_ATV2_SA) | Android TV 9 |
+| Sony BRAVIA 4K GB (KD-75XE8596, KD-55XE9005, KD-75XE9005, KD-65XD7505, XBR-49X705D; BRAVIA_ATV2_EU, BRAVIA_ATV2_BR, BRAVIA_ATV2_SA) | Android TV 9 |
+| Sony BRAVIA 4K GB (XBR-49X800D; BRAVIA_ATV2_UC, MediaTek mt5891) | Android TV 9 |
 | Sony BRAVIA 4K UR2 (BRAVIA_UR2_4K, MediaTek) | Android TV 10 |
-| Sony BRAVIA 4K UR3 / KD-55X8000H / KD-65A8 / XBR-55A8H / KD-43XH8196 / KD-65XH8096 / KJ-48A9S (BRAVIA_UR3, MediaTek mt5893), EU, TW, US and Japan | Android TV 10 |
+| Sony BRAVIA 4K UR3 / KD-55X8000H / KD-65A8 / XBR-55A8H / KD-43XH8196 / KD-65XH8096 / KJ-48A9S / KD-55XH9505 / KD-55A87 (BRAVIA_UR3, MediaTek mt5893), EU, TW, US and Japan | Android TV 10 |
 | Sony BRAVIA 4K VH1 (KD-55XH9096 / KD-65XH9296 / XBR-55X900H, BRAVIA_VH1, MediaTek MT5895), EU, UK and US | Google TV 12 |
-| Sony BRAVIA 4K VH2 (KD-55X80J / XR-65A83J / XR-55X90J / XR-55X90JK, BRAVIA_VH2, MediaTek), EU, North America, India and Latin America | Google TV 12 |
+| Sony BRAVIA 4K VH2 (KD-55X80J / XR-65A83J / XR-55X90J / XR-75X90J / XR-55X90JK, BRAVIA_VH2, MediaTek), EU, North America, India and Latin America | Google TV 12 |
 | Sony BRAVIA 4K VH21 (KD-43X80K, 2022, BRAVIA_VH21, MediaTek), Latin America | Google TV 12 |
 | Sony BRAVIA 4K VH21 (KD-65X85K, 2022, BRAVIA_VH21, MediaTek MT5895), Australia & India | Google TV 12 |
 | Sony BRAVIA 4K VH21 (XR-55A80K and XR-77A80K, 2022, BRAVIA_VH21, MediaTek mt5895), EU | Google TV 12 |
@@ -463,6 +488,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Sony BRAVIA BF1 (BRAVIA 2 II class, BRAVIA_BF1_4K_A, MediaTek) | Google TV 12 |
 | Sony BRAVIA KD-43X8000G (2019, BRAVIA_ATV3_4K, MediaTek), APAC | Android TV 9 |
 | Sony BRAVIA KD-43X80L / KD-55X80L (2023, BRAVIA_VH22, MediaTek MT5895), EU | Google TV 12 |
+| Sony BRAVIA KD-43X8200E (2017, BRAVIA_ATV2_PA, MediaTek), APAC | Android TV 9 |
 | Sony BRAVIA KD-49X8000G (2019, BRAVIA_ATV3_4K, MediaTek), Hong Kong | Android TV 9 |
 | Sony BRAVIA KD-49X8307C (2015, "BRAVIA 4K 2015", SVP-DTV15, MediaTek), EU firmware | Android TV 7.0 |
 | Sony BRAVIA KD-55X75K (BRAVIA_VU3_4K, Realtek rtd2885m) | Google TV 14 |
@@ -496,7 +522,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Sony BRAVIA XR-55A95L (A95L, 2023 QD-OLED; Android reports BRAVIA 4K AE1, BRAVIA_AE_M6L, MediaTek MT5838), EU | Google TV 12 |
 | Sony BRAVIA XR-85X90L (2023, BRAVIA_VH22, MediaTek), China | Google TV 12 |
 | Sony KD-55X7500 (BRAVIA 4K GB ATV3, BRAVIA_ATV3_4K_CN), China | Android TV 9 |
-| Sony XR-65A80J / XR-55A80J (OLED, 2021, BRAVIA_VH2), EU | Google TV 12 |
+| Sony XR-65A80J / XR-55A80J / XR-77A80J (OLED, 2021, BRAVIA_VH2), EU and UC | Google TV 12 |
 | Sony XR-65X90J (2021, BRAVIA_VH2, MediaTek MT5895), China | Android TV 10 |
 | Sony XR-77A80L (77-inch OLED, 2023, BRAVIA_VH22, MediaTek), North America | Google TV 12 |
 | Stellamore T950S projector (Droidlogic be30a3, Amlogic txhd2) | Android 13 |
@@ -507,6 +533,8 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Supersonic SC-4350GTV | Android TV 14 |
 | Síragon 4K Smart TV (KTC, MediaTek MT9676, elliniko, KTC_SIRAGON_4K_24GV1), Venezuela | Google TV 14 |
 | Síragon 58DA7000 (KTC, MediaTek MT7632, zhongshan, KTC_SIRAGON_4K_SA_21V2), Venezuela | Android TV 11 |
+| T-Mobile TV Box HY44G (Skyworth HY4403-DT-CZ-SK) | Android TV 12 |
+| Tanix TX6S (Allwinner H616, Alice UI), streaming box | Android 10 |
 | TCL / FFalcon China (tcl9655_cn, MediaTek MT9655 "merak", UTT2.250416.001 AU01) | Android 14 |
 | TCL 32ES570F (C06, C06_2K_GB, MStar mt5867, 939 MB), Italy | Android TV 11 |
 | TCL 32L5A (C06, model "Smart TV", 1 GB) | Android TV 11 |
@@ -516,6 +544,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL 32S6200 (S65A, C06, C06_2K_GB, MediaTek MT9221), France | Android TV 11 |
 | TCL 32SF560 (TCL Fire TV, AFTSHN02, shine) | Fire OS 7.7.1.7 / Android 9 |
 | TCL 40" Smart TV (G06, MediaTek MT9221 / T221, AR2101, V8-T221T02-LF1V058), Indonesia | Google TV 11 |
+| TCL 40S330 (BeyondTV5, North America, Realtek RTD2851) | Android TV 9 |
 | TCL 40S5400A (C06, C06_2K_GB, MediaTek MT9221, 1 GB) | Android TV 11 |
 | TCL 43C645 / 55C645 (Smart TV Pro, Realtek RTD2851 / R51MT05, V8-R51MT05-LF1V652); also TCL 50C635 / 60C635 (G03_4K_GB, Realtek rtd288o), Spain | Google TV launcher on Android TV 11 |
 | TCL 43EP660 (Europe, BeyondTV, Realtek rtd285o, V8-R851T02-LF1V378) | Android TV 9 |
@@ -535,7 +564,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL 50P735 (BeyondTV4, Smart TV Pro) | Google TV 11 |
 | TCL 50P8S (BeyondTV), Japan (Realtek RTD2851, V8-R851T03-LF1V153) | Android TV 9 |
 | TCL 50S434 (4-Series, C03_4K_NA, BeyondTV4, Realtek rtd288o, 2 GB), US AR02 build | Android TV 11 |
-| TCL 55" 4K Google TV, 2023 (G10, G10_4K_US_NF); also TCL 55P6K, Spain and TCL 43P69K, Netherlands (G10_4K_GB_NF_32BIT); and TCL 55Q651G, US (G10_4K_US_NF); and TCL 55Q6CS, India (G10_4K_GB); and TCL 55C6KS and 55C61KS, Italy (G10_4K_GB); and TCL 55C69B, France (G10_4K_GB); and TCL 55QM5K, US (G10_4K_US_NF); and TCL S551G, US (G10_4K_US_NF); and TCL Smart TV (G10_4K_GB_NF_32BIT, Android 14 AU02) | Google TV 12 and 14 |
+| TCL 55" 4K Google TV, 2023 (G10, G10_4K_US_NF); also TCL 55P6K, Spain and TCL 43P69K, Netherlands (G10_4K_GB_NF_32BIT); and TCL 55Q651G, US (G10_4K_US_NF); and TCL 55Q6CS, India (G10_4K_GB); and TCL 55C6KS and 55C61KS, Italy (G10_4K_GB); and TCL 55C69B, France and TCL 50C69B, EU (G10_4K_GB); and TCL 55QM5K, US (G10_4K_US_NF); and TCL S551G, US (G10_4K_US_NF); and TCL Smart TV (G10_4K_GB_NF_32BIT, Android 14 AU02); and TCL C655, Italy (G10_4K_GB, Android 14 AU02); and TCL 55QM51L, US (G10_4K_US_NF, Android 14 UTT2.250416.001 AU12) | Google TV 12 and 14 |
 | TCL 55A300W and 65A300W picture-frame TVs (2023-2024, G08, G08_4K_US_NF, MediaTek MT9653), US | Google TV 12 |
 | TCL 55C715 QLED (Europe, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V606); also TCL 55C718 (Finland, same build) | Android TV 9 |
 | TCL 55C725 (Smart TV Pro, BeyondTV4, G03_4K_GB, Realtek R51MT05, V8-R51MT05-LF1V620), Italy; also TCL 65C655 Pro (same build) | Google TV launcher on Android TV 11 |
@@ -546,7 +575,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL 55C845X2 / 75C845X2, UK/Europe (G08_4K_GB, MediaTek tcl9618) | Google TV 14 |
 | TCL 55EP640 (Greece, BeyondTV, Realtek RTD2851 / rtd285o, AR04) | Android TV 11 |
 | TCL 55P638 (Smart TV, BeyondTV4) | Android TV 11 |
-| TCL 55P7K, Middle East (G10, G10_4K_GB, Realtek RTD2875P); also TCL 55C655, Italy, TCL 55T7B, Turkey, and TCL 43T69C, Italy (G10_4K_GB_NF_32BIT, AS50) | Google TV 12 |
+| TCL 55P7K, Middle East (G10, G10_4K_GB, Realtek RTD2875P); also TCL 55C655, Italy, TCL 55T7B, Turkey, TCL 65C655 Pro, Turkey (G10_4K_GB, AS50), TCL 43T69C, Italy, and TCL 43P7LS, Australia (G10_4K_GB_NF_32BIT, AS50) | Google TV 12 |
 | TCL 55P8LS QD-Mini LED, Vietnam (G10, G10_4K_GB_32BIT, Realtek rtd6748) | Google TV 12 |
 | TCL 55Q10G Pro (China, tcl_mt5879_cn, MediaTek MT9952) | Android TV 11 |
 | TCL 55Q6CX1 (Smart TV Pro, G08, G08_4K_GB, MediaTek) | Google TV 12 |
@@ -560,7 +589,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL 65C725 (Smart TV Pro, BeyondTV4) | Android TV 11 |
 | TCL 65C735 (Smart TV Pro, G05, MediaTek), France; also TCL 55C728, Turkey, TCL 65C935, France, TCL 65C745, France, and TCL 55C735, France | Google TV 11 |
 | TCL 65C7K (Smart TV Pro, G08, G08_4K_GB, MediaTek mt5896), Brazil and Australia | Google TV 14 |
-| TCL 65C7L (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), 2025, Australia | Google TV 14 |
+| TCL 65C7L (Smart TV Pro, G08, G08_4K_GB, MediaTek tcl9618), 2025, Australia; also TCL 55C7L, Italy (MT9653, EU firmware) | Google TV 14 |
 | TCL 65C8L (Smart TV Pro, G17, G17_4K_GB, MediaTek tcl9655), 2025, Australia | Google TV 14 |
 | TCL 65EP640 (Finland, BeyondTV, Realtek RTD2851 / rtd285o, AP06) | Android TV 9 |
 | TCL 65EP68 (Europe, BeyondTV, Realtek RTD2851 / rtd285o, V8-R851T02-LF1V722) | Android TV 11 |
@@ -569,12 +598,13 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL 65Q550G (TCL Smart TV, Google TV 11, V8-R51MT08-LF1V095.021344) | Google TV |
 | TCL 65Q6 (China, 2019, sugarcane, MStar MS848) | Android TV 8.0 |
 | TCL 65Q650G (US Q6 2023, BeyondTV4, Realtek RTD2851 / R51MT08, V8-R51MT08-LF1V095, 2 GB) | Google TV 11 |
-| TCL 65QM8L and 75QM8L (Smart TV Pro, G17, G17_4K_US, MediaTek tcl9655), 2025, US | Google TV 14 |
+| TCL 65QM8L and 75QM8L (Smart TV Pro, G17, G17_4K_US, MediaTek tcl9655), 2025, US; and TCL QM7L Pro, US (G17_4K_US, Google TV 14 UTT2.250416.001 AU27) | Google TV 14 |
 | TCL 65X10 QLED (France, BeyondTV2, Realtek RTD2851, V8-R851T02-LF1V363) | Android TV 9 |
 | TCL 75A300 Pro (G08, G08_4K_GB_NF, MediaTek) | Google TV 12 |
 | TCL 75P635 (Smart TV, BeyondTV4, G07), AR07 build | Android TV 11 |
 | TCL 75P8K, Europe / Nordics (G10, G10_4K_GB / C6KS, Realtek RTD2875P / rtd6748) | Google TV 12 |
-| TCL 75T7 / 55Q77K (Smart TV Pro, G08, G08_4K_US, MediaTek tcl9618), US firmware | Google TV 14 |
+| TCL 75T7 / 55Q77K / 55A400U (Smart TV Pro, G08, G08_4K_US, MediaTek tcl9618), US firmware | Google TV 14 |
+| TCL 85QM7K / 75QM7K (Smart TV Pro, G08, G08_4K_US), US firmware | Google TV 12 |
 | TCL 85RM7L (G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 |
 | TCL ak30a5 (China, Amlogic) | Android TV 9 |
 | TCL BeyondTV (India) | Android TV 9 |
@@ -582,6 +612,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL BeyondTV, Poland (Realtek RTD2851, AP03, 2 GB) | Android TV 9 |
 | TCL BeyondTV2 (Latin America / Brazil, Realtek RTD2851); also confirmed on a 55" unit | Android TV 9 |
 | TCL BeyondTV2, Android 11 build (AR05, Realtek rtd285o); also sold as the Hitachi CDH-LE554KSMART22 (Argentina); also the TCL 65P615 (product BeyondTV, ME firmware) and the TCL 43A8 (product BeyondTV, AR04) | Android TV 11 |
+| TCL C1 projector (SDMC, TCL_ProjectorC1, himalaya, MediaTek m7332) | Google TV 14 |
 | TCL C635 (Smart TV Pro, BeyondTV4, Realtek rtd288o, Android 11/SDK 30), Brazil | Android TV 11 |
 | TCL C755 QD-Mini LED, 2024, Australia and UAE; C805 in Europe (G08, MediaTek tcl9618) | Google TV 14 |
 | TCL C89B 85", 2024, a local variant of the C855; also TCL 65C89K, France, TCL 55QM8B, Germany, and the TCL C855 itself (G08, G08_4K_GB, MediaTek tcl9618) | Google TV 14 |
@@ -598,14 +629,16 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | TCL Smart TV Pro (G08, G08_4K_GB, MediaTek), Europe/UK firmware | Android TV 12 |
 | TCL Smart TV Pro (G09, G09_4K_GB, Amlogic T5M, 2 GB), UK firmware, Brazil; also TCL 50P7K, Brazil (AS23) | Google TV 12 |
 | TCL Smart TV Pro, UK Freeview Play (BeyondTV4 / BeyondTV6, Realtek rtd288o, 2 GB, AR05) | Android TV 11 |
+| TCL T6D (G14, G14_4K_GB) | Google TV 14 |
 | TCL tc8000_ay30a2 (China, Amlogic ohm, TC8000, 3.8 GB) | Android 11 |
 | TCL UnionTV, Latin America (TCL-built like Thomson 32HE5800, Realtek RT2841); also confirmed on a TCL 32S6500S and L40S6500 (persist.tcl.client_type TCL-LA-RT41KB-S1), a TCL-CA-RT41KA-S1 unit and the EU TCL 32S5209K and 32S615 (TCL-EU-RT2841-S1) | Android TV 9 |
 | TD Systems (Changhong, redwood, DVB92TD, CH17F40S) | Android 14 |
 | Tele System TS ON T2/HD (ONT2HD, SDMC, Amlogic), Italy | Android TV 11 |
+| Telia TV box (SDMC DV8919X-LT, Amlogic S905X4, 4 GB), Lithuania | Google TV 14 |
 | Tesla Smart TV Q55E655GUS (Expressluck, sepolia, mt5896) | Google TV 14 |
 | Thomson 32HE5800 (TCL-built UnionTV, Realtek RT2841), Spain | Android TV 9 |
 | Thomson 43RT1055 FA Series (SPPL-built, sauve, Realtek RTD2841A), India | Android TV 14 |
-| Thomson 65QG7C14 (Expressluck-built, cottongreen, Thomson_4K_RATV3, Realtek rtd6748) | Google TV 14 |
+| Thomson 65QG7C14 and 65MG7C15 (Expressluck-built, cottongreen, Thomson_4K_RATV3, Realtek rtd6748) | Google TV 14 |
 | Thomson ATV R1 (SCBC, R1, Realtek), Russia | Android TV 9 |
 | Thomson SPPL 4K Google TV (Skyworth SW6H, MediaTek, same board as `skyworth-sw-22sa/`), India, ~1.9 GB | Android TV 14 (Google TV home) |
 | Thomson T32RTL6000 (SCBC, Realtek; Android reports model `ATV R1`) | Android TV 9 |
@@ -615,6 +648,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Tornado 65UA1400E (El Araby, Skyworth-built SW4H, MediaTek m7332), Egypt | Android TV 11 |
 | Toshiba (Vestel Cosmos170, yeoksam, MediaTek), Spain | Android TV 11 |
 | Toshiba 43V35KP (hayward, huashan_emT; Hisense/CVTE board, MediaTek mt5867), EU | Android TV 11 |
+| Toshiba 55M550 (Hisense-built, songshan, MediaTek m7632), India | Android 11 (SDK 30) |
 | Toshiba 55M550LP (Hisense-built, songshan, MediaTek m7632), Malaysia | Android 11 (SDK 30) |
 | Toshiba 65UA2363DG (Vestel-built, BODRUM_Toshiba, finch, MediaTek m7332), France | Android TV 14 |
 | Toshiba Android TV (Vestel shandao, MediaTek), UK, build RTM6.230109.207 | Android TV 11 |
@@ -637,12 +671,13 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Vu Premium FHD 43-inch (Smart 2K ATV4, hamamatsucho), India | Android TV 9 |
 | Vu VIBE TV (KONKA, bandra, Realtek), India | Google TV 14 |
 | WALTON GSMART 2KTV | Android TV 14 |
+| Wanbo Vali 1 Pro projector (SDMC, Vali1_Pro, coorg, MediaTek mt5896), Switzerland | Google TV 14 |
 | Wanbo X5 Pro projector (built-in Google TV stick: SkyworthDigital YYT, Amlogic), Australia | Google TV 14 |
 | WiMiUS G2 projector (SDMC, coorg, MediaTek), build UKN7.260716.024 | Google TV 14 |
 | X.Vision 50XYU765 (XYU Series, MAADIRAN; CVTE TP.MT9632.PC752, MediaTek m7332, 1.5 GB), Iran | Android 11 |
 | XGIMI Horizon 20 projector (XR13A, kasol) | Google TV 14 |
 | XGIMI Horizon S Pro / Halo+ / Horizon Pro projector (XK03H, xgimigalileo, MediaTek) | Android TV 11 |
-| XGIMI MoGo 2 projector (MoGo, xgimiapollo, pokemon) | Android TV 11 |
+| XGIMI MoGo 2 / MoGo 2 Pro projector (MoGo, xgimiapollo, pokemon) | Android TV 11 |
 | XGIMI MoGo 3 Pro projector (G0035, altai, MediaTek) | Google TV 14 |
 | XGIMI MoGo 4 Laser projector (WK03K, altai, MediaTek) | Google TV 14 |
 | XGIMI MoGo 4 projector (WK08K, altai, MediaTek) | Google TV 14 |
@@ -688,7 +723,7 @@ Alwtniet, Anker Nebula, Aurzen, BYINTEK, Chihi, Dangbei, Epson, Gadnic, HOTACK, 
 | Xiaomi Smart Projector (C025RGN, tianshan, FORMOVIE ODM, MediaTek T32) | Google TV 14 |
 | Xiaomi Smart Projector L1 Pro (C045RGN, tianshan, FORMOVIE ODM, MediaTek T32) | Google TV 14 |
 | Xiaomi TV A Pro 32" (MiTV-AXFU0, arctictale, Amlogic) | Google TV 14 |
-| Xiaomi TV A Pro 55"/75" 2026 (MiTV-MZTU0, river, MediaTek) | Google TV 14 |
+| Xiaomi TV A Pro 43"/55"/75" 2026 (MiTV-MZTU0, river, MediaTek) | Google TV 14 |
 | Xiaomi TV A43 2025 (MiTV-MOOQ1) | Google TV 11 |
 | Xiaomi TV Box S 3rd gen (MiTV-AFMU0, twilight, Amlogic), streaming box | Google TV 14 |
 | Xiaomi TV EA Pro 55" (MiTV-MTEQ0, baymax, MediaTek), China firmware 23.6.26.4028 | Android TV 10 (CN build) |
@@ -739,7 +774,7 @@ tools/theme.sh themes/aurora                                 # push a theme; --r
 | [`tools/flamechart.py`](tools/flamechart.py) | Maakt voor een pull request een flame chart vóór en na de wijziging op basis van die traces: één baan per thread op een gedeelde tijdschaal, met het werk waarop de wijziging zich richt in magenta en met de totale duur. Optioneel, net als de trace-hulpmiddelen. [Handleiding](tools/flamechart.md). |
 | [`tools/screendiff.py`](tools/screendiff.py) | Vergelijkt schermafbeeldingen van vóór en na pixel voor pixel, laat de klok en alles wat je maskeert buiten beschouwing en slaat beide afbeeldingen op met de wifi-naam vervaagd. Optioneel, net als de trace-hulpmiddelen. [Handleiding](tools/screendiff.md). |
 | [`tools/race_calendar.py`](tools/race_calendar.py) | Schrijft de F1-kalender van dit seizoen in een thema voor de raceweekendmodus, via de gratis Jolpica-API. |
-| [`launcher/build-and-install.sh`](launcher/build-and-install.sh) | Bouwt een verkleinde release (ongeveer 575 KB), installeert deze, schakelt het startscherm om en draait de wijziging terug als de nieuwe launcher niet het startscherm wordt. |
+| [`launcher/build-and-install.sh`](launcher/build-and-install.sh) | Bouwt een verkleinde release (ongeveer 609 KB), installeert deze, schakelt het startscherm om en draait de wijziging terug als de nieuwe launcher niet het startscherm wordt. |
 
 De scripts zorgen er altijd voor dat de tv een startscherm-app behoudt: ze schakelen alleen een herkende standaardlauncher uit en slaan die app in een lijst over totdat een andere launcher op HOME reageert. Zie hieronder voor meer informatie.
 
@@ -787,7 +822,7 @@ De controle kan niet bewijzen wat de bedoeling is. `appops` laat zien dat een be
 <a id="the-launcher"></a>
 ## De launcher
 
-Een klein, native startscherm voor Android TV: **ongeveer 575 KB**, geschreven in gewone Java en ontworpen voor tv's met 1 GB RAM. Geen vervagingseffecten, geen video, geen netwerktoestemming en geen achtergrondservices.
+Een klein, native startscherm voor Android TV: **ongeveer 609 KB**, geschreven in gewone Java en ontworpen voor tv's met 1 GB RAM. Geen vervagingseffecten, geen video, geen netwerktoestemming en geen achtergrondservices.
 
 De **tv** moet Android 8.0 (API 26) of nieuwer gebruiken. `minSdk` stelt de minimale versie in tijdens het bouwen in [`launcher/app/build.gradle`](launcher/app/build.gradle). Het installatiescript vraagt vóór het bouwen de waarde van `ro.build.version.sdk` op, zodat een oudere tv beide versienummers te zien krijgt in plaats van pas bij `pm install` te mislukken. Zie [Problemen oplossen](docs/TROUBLESHOOTING.md) voor wat op zo'n tv nog mogelijk is.
 
@@ -795,8 +830,8 @@ De **tv** moet Android 8.0 (API 26) of nieuwer gebruiken. `minSdk` stelt de mini
 |---|---|
 | **Configuratie** | Volgorde van het dock, verborgen apps, Live-tv-app, 4 tot 7 tegels per rij en minder beweging. Alles staat in [`config.xml`](launcher/app/src/main/res/values/config.xml). |
 | **Instellingen op de tv** | Houd OK ingedrukt op Instellingen om de launcherinstellingen te openen. Met de optionele instelling `launcher_settings_button` opent een gewone klik ze direct; de tv-instellingen blijven beschikbaar via de instellingenpagina en de tegel van die app. |
-| **Thema's** | Achtergrond, wallpaper en indeling komen uit een via wifi verzonden `config.json`; opnieuw bouwen is niet nodig. In [`themes/`](themes/) staan vierendertig thema's, inclusief het ingebouwde `default/`. |
-| **32 talen** | Volgt de taal van de tv, met een volledig gespiegeld rechts-naar-links ontwerp voor Hebreeuws. |
+| **Thema's** | Achtergrond, wallpaper en indeling komen uit een via wifi verzonden `config.json`; opnieuw bouwen is niet nodig. In [`themes/`](themes/) staan zevenendertig thema's, inclusief het ingebouwde `default/`. |
+| **36 talen** | Volgt de taal van de tv, met een volledig gespiegeld rechts-naar-links ontwerp voor Hebreeuws. |
 | **Appbibliotheek** | Optioneel: bekijk alle geïnstalleerde apps en voeg snelkoppelingen op het startscherm toe of verwijder ze. Zie [de handleiding voor de appbibliotheek](docs/app-library.md). |
 | **Tegelmenu** | Standaard aan (`tile_menu`): houd OK ingedrukt op een tegel voor Verplaatsen en App-info, en met de appbibliotheek aan ook Verwijderen van startscherm. Staat dit uit, dan opent lang indrukken de app-info. |
 | **Modulekaarten** | Elke tv-app kan een eigen tegel aanbieden; je keurt elke app één keer goed. Zie [`docs/modules.md`](docs/modules.md). |
@@ -969,10 +1004,10 @@ Ja. Onafhankelijke ontwikkelaars hebben gratis opensource-apps gebouwd op de tv-
 
 | App | Voor | Door |
 |---|---|---|
-| [Clean Your TV app](https://github.com/udhaykumarbala/cleanyourtv-app) | Android-telefoon | [@udhaykumarbala](https://github.com/udhaykumarbala) |
+| [**CleanMyTV**](https://github.com/wingedpanther/cleanmytv) | Mac, Windows en Linux | [@wingedpanther](https://github.com/wingedpanther) |
 | [Tellyscope](https://github.com/man15h/tellyscope) | Android-telefoon | [@man15h](https://github.com/man15h) |
+| [Clean Your TV app](https://github.com/udhaykumarbala/cleanyourtv-app) | Android-telefoon | [@udhaykumarbala](https://github.com/udhaykumarbala) |
 | [TidyTV](https://github.com/jolan94/tidytv) | Android-telefoon, Google Play | [@jolan94](https://github.com/jolan94) |
-| [CleanMyTV](https://github.com/wingedpanther/cleanmytv) | Mac en Windows | [@wingedpanther](https://github.com/wingedpanther) |
 
 Deze apps zijn onafhankelijke projecten, niet verbonden aan of goedgekeurd door CleanYourTV of de maintainer, en elke app wordt geleverd zoals hij is, onder een eigen licentie. Meld problemen met een app in de repo van die app. Meer op [cleanyour.tv/app](https://cleanyour.tv/app).
 
@@ -1080,7 +1115,7 @@ De nuttigste bijdrage is de opschoonlijst voor jouw tv, zodat de volgende gebrui
 |---|---|
 | **De opschoonlijst voor jouw tv** | De nuttigste bijdrage: de volgende gebruiker met dat model hoeft de software niet opnieuw te inventariseren. |
 | **Launcher en prompt** | Verbeteringen aan de launcher en duidelijkere promptteksten zijn ook welkom. |
-| **Iets gebouwd op dit project?** | Voeg een launcher, port of thema toe aan [SHOWCASE.md](SHOWCASE.md). Daar staan al 292 projecten, ingedeeld in startschermen, forks, uitbreidingen, hulpmiddelen en andere platforms, met een index per tv-merk. |
+| **Iets gebouwd op dit project?** | Voeg een launcher, port of thema toe aan [SHOWCASE.md](SHOWCASE.md). Daar staan al 327 projecten, ingedeeld in startschermen, forks, uitbreidingen, hulpmiddelen en andere platforms, met een index per tv-merk. |
 
 De volgende mensen hebben bijgedragen aan deze repository:
 

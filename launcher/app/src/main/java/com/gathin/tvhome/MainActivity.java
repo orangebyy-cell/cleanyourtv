@@ -117,7 +117,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      * 2025-01-01. TVs without a clock battery boot at the epoch (08:00 in China) and keep it until network
      * time arrives; the clock, date and greeting stay hidden before then.
      */
-    private static final long TIME_VALID_AFTER_MS = 1_735_689_600_000L;
+    static final long TIME_VALID_AFTER_MS = 1_735_689_600_000L;
     private String liveTvPkg;
     private boolean homeIgnoreChannelKeys;
     /** Launcher settings' change count this Home was built with (see onResume). */
@@ -199,7 +199,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private TextView stats;
     private List<RaceWeekend.Race> raceCalendar;
     private View racePanel;
-    private TextView raceKicker, raceHeadline, raceSessions;
+    private TextView raceKicker, raceHeadline, raceSessions, raceWhen;
     /** game_day: each team's next game from an add-on, rotating in the race panel; null when the key is off. */
     private GameDay gameDay;
     private View raceBar;
@@ -306,6 +306,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             openStartAppOnWake();
         }
     };
+    /** wait_storage: true until storage has mounted or the timeout fires, then false for the rest of the process. */
+    private boolean waitingForStorage;
+    private final Runnable storageTimeout = () -> onStorageMounted();
+    private final BroadcastReceiver storageReceiver = new BroadcastReceiver() {
+        @Override
+        public void onReceive(Context context, Intent intent) {
+            onStorageMounted();
+        }
+    };
     /** hidden_apps as the adapter sees them (config.xml or a theme's config.json): a hidden app gets no card either. */
     private Set<String> hiddenApps = Collections.emptySet();
     /** library_excluded_apps: packages the App library catalogue never offers. */
@@ -365,6 +374,15 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private RecyclerView.OnScrollListener pendingFocusScroll;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
+    private int themeFolderTries;
+    /** Polls every 2 s, for at most 3 minutes, until the theme folder can be read (see Config.themeFolderReady). */
+    private final Runnable themeFolderCheck = new Runnable() {
+        @Override
+        public void run() {
+            if (Config.themeFolderReady(MainActivity.this)) recreate();
+            else if (++themeFolderTries < 90) handler.postDelayed(this, 2000);
+        }
+    };
     /** Refreshes the network pill when the connection changes: at boot Wi-Fi often connects after Home is shown. */
     private final ConnectivityManager.NetworkCallback networkCallback = new ConnectivityManager.NetworkCallback() {
         @Override
@@ -464,6 +482,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         density = getResources().getDisplayMetrics().density;
         // config.xml, overlaid by config.json from a pushed theme (see Config and tools/theme.sh).
         Config cfg = Config.load(this);
+        // Shared storage not up yet (early boot): wait for the theme folder, then rebuild with its wallpapers.
+        if (!Config.themeFolderReady(this)) handler.postDelayed(themeFolderCheck, 2000);
         homeAppKeys = RemoteKeys.parseAppKeys(cfg.appKeys);
         clockFormat = cfg.clockFormat;
         ClockFormat.apply(getWindow().getDecorView(), clockFormat);
@@ -478,6 +498,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         settingsKeycodes = cfg.settingsKeycodes;
         settingsKeyPanel = cfg.settingsKeyPanel;
         settingsKeyClearTask = cfg.settingsKeyClearTask;
+        HomeKeyService.powerMenuViaSettings = cfg.powerMenuViaSettings;
         COLUMNS = cfg.columns;
         animations = cfg.animations;
         advancedEffects = cfg.animations && cfg.advancedEffects;
@@ -584,6 +605,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         raceKicker = findViewById(R.id.raceKicker);
         raceHeadline = findViewById(R.id.raceHeadline);
         raceSessions = findViewById(R.id.raceSessions);
+        raceWhen = findViewById(R.id.raceWhen);
         raceBar = findViewById(R.id.raceBar);
         racePager = findViewById(R.id.racePager);
         gameDay = GameDay.create(this, cfg.gameDay, handler, this::updatePanel);
@@ -971,6 +993,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             } else {
                 registerReceiver(wakeReceiver, new IntentFilter(Intent.ACTION_SCREEN_ON));
             }
+        }
+        if (cfg.waitStorage) {
+            waitingForStorage = true;
+            IntentFilter storageFilter = new IntentFilter();
+            storageFilter.addAction(Intent.ACTION_MEDIA_MOUNTED);
+            storageFilter.addDataScheme("file");
+            registerReceiver(storageReceiver, storageFilter);
+            handler.postDelayed(storageTimeout, 10_000);
         }
 
         // From the application, not this activity: on Android 12 a ConnectivityManager keeps the context it was
@@ -1408,9 +1438,19 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (!onTile) hideGlass();
     };
 
+    private void onStorageMounted() {
+        if (!waitingForStorage) return;
+        waitingForStorage = false;
+        handler.removeCallbacks(storageTimeout);
+        unregisterReceiver(storageReceiver);
+        reloadApps(false);
+        if (appLibrary != null) appLibrary.refresh();
+    }
+
     @Override
     protected void onDestroy() {
         super.onDestroy();
+        handler.removeCallbacks(themeFolderCheck);
         ViewTreeObserver tree = getWindow().getDecorView().getViewTreeObserver();
         if (tree.isAlive()) tree.removeOnGlobalFocusChangeListener(glassFocusListener);
         RemoteKeys.release(this);
@@ -1418,6 +1458,11 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         if (gameDay != null) gameDay.shutdown();
         unregisterReceiver(packageReceiver);
         if (openOnStartOnWake) unregisterReceiver(wakeReceiver);
+        if (waitingForStorage) {
+            handler.removeCallbacks(storageTimeout);
+            unregisterReceiver(storageReceiver);
+            waitingForStorage = false;
+        }
         wallpaperPlayer.close();
         ConnectivityManager cm = getApplicationContext().getSystemService(ConnectivityManager.class);   // as registered
         TvInputManager tim = (TvInputManager) getSystemService(TV_INPUT_SERVICE);
@@ -2292,6 +2337,16 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     private HandlerThread statsThread;
     /** The current run's handler; a run whose handler is no longer this one stops (volatile: read off-thread). */
     private volatile Handler statsBg;
+    private final CpuDisplay cpuDisplay = new CpuDisplay();
+
+    static final class CpuDisplay {
+        private int last = -1;
+
+        int update(int sample) {
+            if (sample >= 0) last = sample;
+            return last;
+        }
+    }
 
     private void startStats() {
         if (statsThread != null) return;
@@ -2336,12 +2391,12 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     }
 
     private String readStatsLine() {
-        int cpu = cpuPercent();
-        // cpu < 0 on the first call after a resume (needs two samples to compute a delta).
+        int cpu = cpuDisplay.update(cpuPercent());
+        // The first call after a resume needs another sample to compute a delta, so keep the last completed figure.
+        // On the first run there is no previous figure and cpu stays below zero.
         // The 200 ms wait that used to force a second sample here landed in the system draw-burst,
-        // producing a falsely high figure (77–99 %) on an idle device (#4545). The line already
-        // omits CPU when cpu < 0, so the first tick shows memory and storage only; CPU appears
-        // correctly from the second poll after a full STATS_MS window.
+        // producing a falsely high figure (77–99 %) on an idle device (#4545). The first run leaves
+        // CPU out until a full STATS_MS window passes; a later resume shows the previous figure until then.
         //
         // Android 8 and later hide /proc/stat from apps on many TVs: then the line leaves CPU out rather than
         // showing a dash that never fills in.
@@ -2857,6 +2912,8 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         GameDay.Turn t = turns.get(on);
         if (t.f1) {
             raceBar.setBackgroundResource(R.drawable.race_bar);
+            setRaceBarHeight(Math.round(13 * density));
+            raceWhen.setVisibility(View.GONE);
             raceSessions.setVisibility(View.VISIBLE);
             updateRace();
         } else {
@@ -2873,12 +2930,24 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                 String in = RaceWeekend.countdown(getResources(), GameDay.until(t, now));
                 raceHeadline.setText(t.word.isEmpty() ? in : getString(R.string.race_next, t.word, in));
             }
-            // No session times for a game: the line takes no room, so the dots sit under the countdown.
+            // The day and time the game starts, under its top line, with the bar beside both.
+            raceWhen.setText(GameDay.when(t.startMs, getString(R.string.date_format),
+                    ClockFormat.is24(this, clockFormat), Locale.getDefault(), java.time.ZoneId.systemDefault()));
+            raceWhen.setVisibility(View.VISIBLE);
+            setRaceBarHeight(ViewGroup.LayoutParams.MATCH_PARENT);
             raceSessions.setVisibility(View.GONE);
             racePanel.setVisibility(View.VISIBLE);
         }
         showPager(turns.size(), on);
         if (turns.size() > 1 && !stopped) handler.postDelayed(turnTick, GameDay.delayToNextTurn(since, seconds));
+    }
+
+    /** 13dp beside the F1 kicker; the full height of the top line and start time on a game turn. */
+    private void setRaceBarHeight(int height) {
+        ViewGroup.LayoutParams lp = raceBar.getLayoutParams();
+        if (lp.height == height) return;
+        lp.height = height;
+        raceBar.setLayoutParams(lp);
     }
 
     /** One dot per turn, the one on screen bright; none for a single turn. */
@@ -3107,9 +3176,26 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
      * Swaps the pill icons for the festival's: a bell for Inputs that swings when focused, a diya for the
      * network whose flame follows the connection, and a marigold for Settings that turns when focused. Halloween
      * has its own: a bat for Inputs that flaps, a jack-o'-lantern whose face glows while online, and a ghost for
-     * Settings that floats up.
+     * Settings that floats up. The winter skins (Christmas, New Year) have fairy lights for the network, the bell
+     * for Inputs, and a tree or a star for Settings.
      */
     private void applyFestiveSkin(TextView inputs, TextView settings) {
+        if (festival.isWinter()) {
+            bell = new BellDrawable(density);
+            FairyLightsDrawable lights = new FairyLightsDrawable(density, festival.isNewYear());
+            WinterIconDrawable icon = new WinterIconDrawable(density,
+                    festival.isNewYear() ? WinterIconDrawable.STAR : WinterIconDrawable.TREE);
+            bell.setReducedMotion(reducedMotion);
+            lights.setReducedMotion(reducedMotion);
+            icon.setReducedMotion(reducedMotion);
+            lamp = lights;
+            setFestiveIcon(inputs, bell);
+            setFestiveIcon(btnWifi, lights);
+            setFestiveIcon(settings, icon);
+            addFocusAction(inputs, bell::ring);
+            addFocusAction(settings, icon::nudge);
+            return;
+        }
         if (festival.isHalloween()) {
             SpookyIconDrawable bat = new SpookyIconDrawable(getResources(), density, SpookyIconDrawable.BAT);
             SpookyIconDrawable ghost = new SpookyIconDrawable(getResources(), density, SpookyIconDrawable.GHOST);
@@ -3161,6 +3247,14 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             root.addView(bats, new FrameLayout.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
             bats.play(16, 2800, () -> root.removeView(bats));
+            return;
+        }
+        if (festival.isWinter()) {
+            boolean newYear = festival.isNewYear();
+            SnowfallView snow = new SnowfallView(this, newYear);
+            root.addView(snow, new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+            snow.play(newYear ? 80 : 70, newYear ? 2600 : 4200, () -> root.removeView(snow));
             return;
         }
         PetalShowerView shower = new PetalShowerView(this);
@@ -3328,25 +3422,31 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
     /** The TV's own source-selection panel, for TVs that have no TvInputManager (TCL Android TV 9): a
      *  service, or an activity on sets whose panel is a dialog (BYINTEK U4's QuickSourceActivity). */
     private void openSourcePanel() {
-        Intent i = new Intent(sourcePanelAction);
-        ComponentName c = ComponentName.unflattenFromString(sourcePanelService);
+        openSourcePanel(this, sourcePanelService, sourcePanelAction, sourcePanelExtra);
+    }
+
+    /** Open the configured vendor source panel from either Home or the remote key service. */
+    static boolean openSourcePanel(Context context, String service, String action, String extra) {
+        Intent i = new Intent(action);
+        ComponentName c = ComponentName.unflattenFromString(service);
         if (c != null) i.setComponent(c);
-        int eq = sourcePanelExtra.indexOf('=');
+        int eq = extra.indexOf('=');
         if (eq > 0) {
             try {
-                i.putExtra(sourcePanelExtra.substring(0, eq).trim(),
-                        Integer.parseInt(sourcePanelExtra.substring(eq + 1).trim()));
+                i.putExtra(extra.substring(0, eq).trim(),
+                        Integer.parseInt(extra.substring(eq + 1).trim()));
             } catch (NumberFormatException ignored) {
             }
         }
         try {
-            if (getPackageManager().resolveActivity(i, 0) != null) {
-                startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-                return;
+            if (context.getPackageManager().resolveActivity(i, 0) != null) {
+                context.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+                return true;
             }
-            startService(i);
+            return context.startService(i) != null;
         } catch (Exception e) {
-            Toast.makeText(this, R.string.not_available, Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, R.string.not_available, Toast.LENGTH_SHORT).show();
+            return false;
         }
     }
 
@@ -3554,7 +3654,10 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
                     // active source, which wakes it.
                     for (TvInputInfo device : devices) {
                         CharSequence name = InputNames.tidy(device.loadCustomLabel(this));
-                        if (name == null || name.length() == 0) name = named ? custom : device.loadLabel(this);
+                        if (name == null || name.length() == 0) {
+                            name = named ? custom : InputNames.device(device.loadLabel(this),
+                                    device.getServiceInfo().loadLabel(getPackageManager()));
+                        }
                         String deviceLabel = name == null || name.length() == 0 ? label : name + " \u00B7 " + label;
                         final String deviceId = device.getId();
                         int state = hdmiStateBogus && !inputsCecStateOnly ? -1 : tim.getInputState(deviceId);

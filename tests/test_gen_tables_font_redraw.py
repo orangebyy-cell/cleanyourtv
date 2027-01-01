@@ -181,6 +181,25 @@ class RemedyReadingTest(unittest.TestCase):
                 self.assertEqual(remedy(line), (path, "tools/readme_stats.py"), line)
 
 
+class PowerShellRemedyTest(unittest.TestCase):
+    def test_a_quoted_windows_path_is_called_with_the_ampersand(self):
+        with mock.patch.object(os, "name", "nt"):
+            self.assertEqual(gen_tables.as_command(r"C:\Program Files\Python311\python.exe"),
+                             r'& "C:\Program Files\Python311\python.exe"')
+            self.assertEqual(gen_tables.as_command(r"C:\Python311\python.exe"), r"C:\Python311\python.exe")
+
+
+class ShellNoteTest(unittest.TestCase):
+    def test_the_note_is_there_only_when_the_ampersand_is(self):
+        with mock.patch.object(os, "name", "nt"):
+            spaced = gen_tables.as_command(r"C:\Program Files\Python311\python.exe")
+            plain = gen_tables.as_command(r"C:\Python311\python.exe")
+        self.assertIn("PowerShell", gen_tables.shell_note(spaced))
+        self.assertIn("leave out the leading &", gen_tables.shell_note(spaced))
+        self.assertEqual(gen_tables.shell_note(plain), "")
+        self.assertEqual(gen_tables.shell_note("/usr/bin/python3"), "")
+
+
 class RedrawFailureTest(unittest.TestCase):
     def test_a_font_that_is_not_fredoka_names_the_picture_and_how_to_draw_it(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -316,6 +335,26 @@ class RedrawInterpreterTest(unittest.TestCase):
                       f"the venv Python was not handed the second script: {logged!r}")
         # The picture names travel with them, so a first run is not mistaken for the probe.
         self.assertIn("docs/stats.png", logged, logged)
+        self.assertEqual(drawn, [], "the card scripts ran under the Python that ran gen_tables.py")
+
+    def test_the_venvs_python_draws_the_pictures_when_root_is_relative(self):
+        # With a relative --root (such as `repo` from its parent), card_python(root) returns a path
+        # relative to the caller's cwd; redraw() runs with cwd=root, so starting that relative path
+        # as-is raises ENOENT on the second lookup of `repo/tools/venv/bin/python`.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = stub_checkout(tmp)
+            venv_python(root, VENV_HAS_PILLOW)
+            font = Path(tmp) / "Fredoka.ttf"
+            font.write_bytes(b"any font path that exists: the stubs never read it")
+            done = run("repo", font, cwd=tmp)
+            calls = root / "tools" / "venv" / "bin" / "calls"
+            logged = calls.read_text(encoding="utf-8") if calls.exists() else ""
+            drawn = [p.name for p in (root / "docs" / "stats.png", root / "docs" / "card.jpg") if p.exists()]
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertIn("tools/readme_stats.py", logged,
+                      f"the venv Python was not handed the first script: {logged!r}")
+        self.assertIn("tools/readme_card.py", logged,
+                      f"the venv Python was not handed the second script: {logged!r}")
         self.assertEqual(drawn, [], "the card scripts ran under the Python that ran gen_tables.py")
 
     def test_a_venv_python_that_cannot_start_leaves_this_python_to_draw(self):

@@ -2,7 +2,7 @@
 
 [Back to the README](../README.md#the-launcher)
 
-A small native home screen for Android TV: **about 575 KB**, plain Java, built for TVs with 1 GB of RAM.
+A small native home screen for Android TV: **about 609 KB**, plain Java, built for TVs with 1 GB of RAM.
 No blur, no video, no network permission, no background services. This page has the details the
 README leaves out: settings, languages, remote keys and building it yourself. Every key a theme can
 set is in [`themes/README.md`](../themes/README.md#keys), and the opt-in switches with their
@@ -21,10 +21,10 @@ It needs JDK 17 and Android SDK platform 34. On macOS: `brew install openjdk@17 
 and `sdkmanager "platforms;android-34" "build-tools;34.0.0"`. On Linux the install script finds
 `~/Android/Sdk` and the `java` on your PATH.
 
-The build reads one project property, `launcherApplicationId`
+The build reads three project properties. The first is `launcherApplicationId`
 ([`launcher/app/build.gradle`](../launcher/app/build.gradle)), and answers `com.gathin.tvhome` when it is
 not passed. It exists because some firmware only accepts a package name it allowlists as Home, so those
-sets are built under another id - `com.ts.launcher` on China-market Xiaomi, `com.coocaa.cleanhome` on a
+sets are built under another id - `com.ts.launcher` on China-market Xiaomi, `com.coocaa.tvhome` on a
 Coocaa. `launcher/build-and-install.sh` builds and installs the default id, and takes another one itself:
 `LAUNCHER_APPLICATION_ID=com.ts.launcher launcher/build-and-install.sh` (the PowerShell twin's
 `-LauncherApplicationId`) builds the APK under it and addresses it in the steps after - the start check,
@@ -35,6 +35,19 @@ beforehand. The classes do not follow the id, so the component reads
 differ. Building outside the script still works: `./gradlew assembleRelease -PlauncherApplicationId=<id>`
 leaves the APK in `launcher/app/build/outputs/apk/release/app-release.apk`. The
 [device notes](devices/) and [Troubleshooting](TROUBLESHOOTING.md) name the id each such set wants.
+
+The second is `bootListing`, `false` unless passed. `BOOT_LISTING=1 launcher/build-and-install.sh` (the
+PowerShell twin's `-BootListing`) builds the launcher's do-nothing `BOOT_COMPLETED` receiver enabled, so
+Hisense's Launch Management lists the launcher and it can be switched on there. Hisense `songshan` sets on
+Android 11 need it for the remote's helpers to bind after a restart; see [Troubleshooting](TROUBLESHOOTING.md).
+
+The third is `launcherProcessName`, which defaults to `launcherApplicationId`. Its one use is Xiaomi
+MFTP0 (Android 9): the firmware's standby handler force-stops every process whose name has no colon, so
+`-PlauncherProcessName=:home` runs the launcher in a private `:home` process that survives standby
+(#1434). On that set it is combined with the China-market id:
+`./gradlew assembleRelease -PlauncherApplicationId=com.ts.launcher -PlauncherProcessName=:home`; the
+[redmi-mitv-mftp0 note](../examples/redmi-mitv-mftp0/debloat.txt) has the details. The build scripts do
+not pass it.
 
 ## Configure
 
@@ -70,6 +83,12 @@ app library) and **App info** where the firmware has that page. Add to dock asks
 swaps the app into it; Replace asks for the app instead, and the two swap places. Back goes a step back,
 and from the first step it leaves the menu. An empty dock place has no menu.
 
+**Edit dock** (the Settings menu row, with `dock_row`) starts the same mode from the other end: focus begins
+on the dock, OK on a place dims the other places, and focus moves on to the grid, where OK on any tile swaps
+that app into the chosen place and ends the mode. Arrows move focus as usual, and an app under OK is never
+opened while the mode is on. Back goes one step back - from choosing the app to choosing the place, then out
+of the mode - and leaving the mode is where the new order is saved, so Back twice is a way out without a swap.
+
 The launcher's own page has these rows, top to bottom:
 
 - **Reorder apps**, only with `launcher_settings_button`, the same as the menu's.
@@ -98,9 +117,9 @@ home picker.
 
 ## Languages
 
-English, German, Danish, Spanish, Latin American Spanish, Catalan, French, Russian, Serbian (Latin), Polish, Czech, Italian, Portuguese,
+English, German, Danish, Spanish, Latin American Spanish, Catalan, French, Russian, Serbian (Latin), Slovenian, Polish, Czech, Italian, Portuguese,
 Turkish, Arabic, Hebrew, Simplified Chinese, Traditional Chinese (Taiwan), Thai, Finnish, Vietnamese,
-Bangla, Indonesian, Norwegian Bokmål, Swedish, Dutch, Uzbek (Latin), Ukrainian, Korean, Asturian and Hungarian. The launcher follows the TV's language. Android 13+ can set it for the launcher
+Bangla, Indonesian, Norwegian Bokmål, Swedish, Dutch, Uzbek (Latin), Ukrainian, Japanese, Korean, Asturian, Hungarian, Greek and Slovak. The launcher follows the TV's language. Android 13+ can set it for the launcher
 alone: `tools/tv.py 'cmd locale set-app-locales com.gathin.tvhome --locales ca'`.
 
 Hebrew mirrors the layout:
@@ -136,7 +155,11 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
 ## Remote keys
 
 - An optional accessibility service keeps the remote's **Input** button working on Google TV
-  (`INPUT_KEY_SERVICE=1` at install).
+  (`INPUT_KEY_SERVICE=1` at install). The installer looks for it as the whole component under the
+  application id it is installing - `<id>/.InputKeyService` or `<id>/com.gathin.tvhome.InputKeyService` -
+  so an entry another copy left in `enabled_accessibility_services` (a build under a different
+  application id) does not count as this build's helper already being on: the requested package's
+  component is added beside it.
 - It can bring back other buttons only the stock launcher answered, such as the **YouTube** button
   (`app_keys` and `input_key_keycodes`, in config.xml or a theme; `HOME_KEY_SERVICE=1` reads `app_keys` too).
 - A `hold:` prefix on an `app_keys` entry gives that button a second app: a normal press opens the
@@ -146,7 +169,8 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
   `HomeKeyService` bound (`HOME_KEY_SERVICE=1`); `InputKeyService` follows it then.
 - In place of an app, an `app_keys` entry can name an action: `back`, `home`, `recents`, `mute`, `sleep`
   (standby, Android 9 and later), `screensaver`, `settings`, `wifi`, `library` (Home with the App library
-  open, for a remote's Apps button; needs `app_library`) or `ignore` (the button does nothing), so a spare
+  open, for a remote's Apps button; needs `app_library`), `ignore` (the button does nothing) or `notifications`
+  (the system's notification panel: the Google TV dashboard with its audio output and Wi-Fi tiles), so a spare
   colour button can mute the TV or, held, put it in standby. `action:<intent action>` starts that intent
   action, for a vendor screen that closes itself unless opened by it, such as TCL's picture panel
   (`action:android.settings.DISPLAY_SETTINGS`).
@@ -155,7 +179,36 @@ tools/tv.py 'settings put secure screensaver_components com.gathin.tvhome/.Clock
 - With `settings_key_panel` the gear opens a [small quick settings panel](quick-settings-panel.jpg)
   over Home or any app: TV settings, Display, Network, Apps and Launcher settings.
 
-The full `app_keys` format is in the [`themes/README.md` keys table](../themes/README.md#keys).
+The full `app_keys` format is in the [`themes/README.md` keys table](../themes/README.md#keys), and the step-by-step capture and setup walkthrough is in [Remote hotkeys guide](remote-keys.md).
+
+### A shortcut to the TV's own backlight and brightness
+
+On some TVs the intent action `android.settings.DISPLAY_SETTINGS` opens the picture panel, backlight and
+brightness included. See what yours does with it:
+
+```sh
+TV_HOST=<tv ip> tools/tv.py 'am start -a android.settings.DISPLAY_SETTINGS'
+```
+
+If the picture panel opens, there are three ways to keep it at hand:
+
+- **The quick settings panel**: its Display row starts this action. `settings_key_panel` opens the panel from
+  the remote's gear, `settings_button_panel` from the Settings button on Home.
+- **A spare remote button**: `action:android.settings.DISPLAY_SETTINGS` in `app_keys`, as above.
+- **A tile on Home**: a very small app of your own, with no permissions. Its one activity has the
+  `LEANBACK_LAUNCHER` category and the theme `@android:style/Theme.NoDisplay`, the app has an `android:banner`
+  for the tile, and `onCreate` is:
+
+  ```java
+  super.onCreate(state);
+  startActivity(new Intent(Settings.ACTION_DISPLAY_SETTINGS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+  finish();
+  ```
+
+The tile was tried on a CHIMEI 4K Smart TV (KTC `elliniko`, Google TV 14, `UKN4.250714.142`): OK opens the panel
+over Home and Back returns to Home. The other two were not tried on that set. The action differs by firmware: on
+some Xiaomi TVs it opens an empty screen. To dim below the TV's own minimum, or on a schedule, use the
+[Brightness add-on](../addons/brightness/README.md) instead.
 
 ## Navigation and artwork
 

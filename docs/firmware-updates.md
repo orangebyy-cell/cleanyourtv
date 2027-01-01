@@ -40,6 +40,11 @@ It exits with `0` when the TV still matches the list, `1` when something drifted
 could not check at all: the TV did not answer, nobody accepted the "Allow USB debugging?" prompt in
 time, the list path is not there, the list disables Android's core packages, or, under `--fix`, the
 recovery record for this TV and list cannot be read or updated (nothing is changed on the TV then).
+A set that cannot say which app owns Home exits 2 as well: `cmd package` does not exist before
+Android 7, and when `dumpsys activity` names no Home process either, the run has no report to make
+and changes nothing ([#795](https://github.com/Gathin23/cleanyourtv/issues/795)). Those sets are read
+from `dumpsys activity`, the same line `tools/disable.sh` already reads, so one that names its Home
+process there is checked as usual.
 Only 1 is drift, so
 a job that mails on 1 alone stays quiet while the check never ran; mail on anything but 0, or on 2 as
 well, and a weekly job on a home server or a Pi is enough to hear about it:
@@ -69,7 +74,11 @@ because only the first run's record holds the state from before cleanup. When th
 first adds to it what a second `tools/disable.sh` run would (names the list gained, and a package that
 was not installed then and is installed and enabled now), so `tools/restore.sh` still returns the TV
 to stock afterwards. Home is fixed first; if no launcher is left to take it, `--fix` changes nothing
-and says so.
+and says so. It says so too when the launcher it expects on Home is installed but answers no HOME
+activity, which is what a disabled launcher looks like: switching Home to whichever other launcher
+still answers would only leave the next check reporting the same drift, so `--fix` prints the package
+to turn back on (`pm enable --user 0 com.gathin.tvhome`) or points at `launcher/build-and-install.sh`,
+and disables nothing.
 
 It runs the same safety checks as `tools/disable.sh` before it disables anything, since an update is
 the moment they matter again: it leaves setupwraith on while the saved Wi-Fi network belongs to it
@@ -144,3 +153,19 @@ On a set below Android 8.0 (API 26) the launcher cannot be installed at all - th
 compile-time floor, not a setting - while the lists still apply wherever the firmware lets the shell
 disable packages. The `INSTALL_FAILED_OLDER_SDK` bullet in [Troubleshooting](TROUBLESHOOTING.md) has the
 two numbers to read before anything is changed.
+
+## When the updater says the system is up to date
+
+"Up to date" is what the vendor offered that unit, not the newest build another set of the same model
+runs, so two TVs can sit on different builds and both be told there is nothing to install. One folder
+here records it: [`examples/xiaomi-mitv-moor2`](../examples/xiaomi-mitv-moor2/debloat.txt) holds the
+same MiTV-MOOR2 (venom, MediaTek) on `RTM5.220609.003.2674` and, as its fourth unit, on the older
+`RTM5.220609.003.1917`, where the list went on unchanged and three of its lines were skipped because
+that build does not ship those packages. [#4760](https://github.com/Gathin23/cleanyourtv/issues/4760)
+is an owner of that model left on `.1917` by an updater that reports the software is up to date.
+
+Nothing here changes which build a set is offered: a list only disables packages, so a unit its vendor
+has not updated is not waiting on anything from this page. What is worth sending is the model, the
+codename and the build, which `tools/tv.py --probe` prints as `ro.product.model`, `ro.product.device`
+and `ro.build.display.id`: the three a vendor's support page and update tool ask for, and the three a
+note for another unit of the same model needs.

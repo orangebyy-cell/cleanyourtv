@@ -72,6 +72,20 @@ class ColourValueTest(unittest.TestCase):
         self.assertIsNone(self.written(), "a refused colour must not touch the theme")
         self.push.assert_not_called()
 
+    def test_an_unknown_background_colour_name_is_refused(self):
+        refusal = self.set_key("background_color", "chartreuse")
+        self.assertIsNotNone(refusal, "a colour name Android cannot parse was written")
+        self.assertIn("Color.parseColor()", refusal)
+        self.assertIsNone(self.written())
+        self.push.assert_not_called()
+
+    def test_an_empty_background_colour_is_refused(self):
+        refusal = self.set_key("background_color", "")
+        self.assertIsNotNone(refusal, "an empty colour was written, and Config.color() keeps the built-in black")
+        self.assertIn("Color.parseColor()", refusal)
+        self.assertIsNone(self.written())
+        self.push.assert_not_called()
+
     def test_a_colour_name_is_refused_for_the_accent_but_read_for_the_background(self):
         # Festival.parseColor() reads `#[0-9A-Fa-f]{6}` and nothing else, so a name leaves the skin's own accent;
         # Config.color() hands a value with no '#' to Color.parseColor(), which knows names such as red.
@@ -146,7 +160,8 @@ class ColourValueTest(unittest.TestCase):
     def test_the_refusals_quote_the_readers_the_launcher_has(self):
         # Pinned to the two parsers, so a reader that changes shape stops agreeing with the message that quotes it.
         config = CONFIG_JAVA.read_text(encoding="utf-8")
-        self.assertIn("Color.parseColor(((String) v).trim())", config)
+        self.assertIn("return parseColor((String) v, fallback, Color::parseColor);", config)
+        self.assertIn("if (s.isEmpty()) return fallback;", config)
         self.assertIn("return c | 0xFF000000;", config)
         self.assertIn("} catch (IllegalArgumentException e) {", config)
         festival = FESTIVAL_JAVA.read_text(encoding="utf-8")
